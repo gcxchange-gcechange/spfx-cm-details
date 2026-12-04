@@ -298,7 +298,7 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
                 program: await this._get_terms(this.config.programAreaTermId, programAreaTermGuid),
                 classification: `${item.ClassificationCode.NameEn}-${item.ClassificationLevel.NameEn}`,
                 Department: item.Department,
-                AppDeadline: item.ApplicationDeadlineDate.split('T')[0], // convert into format YYYY/MM/DD
+                AppDeadline: new Date(item.ApplicationDeadlineDate).toLocaleDateString().split('T')[0], // convert into format YYYY/MM/DD
                 Nmb_opt: item.NumberOfOpportunities,
                 Duration: item.Duration,
                 DurationQuantity: item.DurationQuantity,
@@ -320,7 +320,7 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
                 SkillsEn: skillsEn,
                 SkillsFr: skillsFr,
                 WorkSchedule: item.WorkSchedule,
-                Created: item.Created.split('T')[0], // convert into format YYYY/MM/DD 
+                Created: new Date(item.Created).toLocaleDateString().split('T')[0], // convert into format YYYY/MM/DD 
             });
 
             this.setPageTitle(this.props.prefLang === "fr-fr" ? item.JobTitleFr : item.JobTitleEn);
