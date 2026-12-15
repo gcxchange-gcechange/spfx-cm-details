@@ -140,6 +140,32 @@ h1, h2 {
   }
 }
 
+.expiringSoonBanner {
+  align-content: center;
+  background-color: #FFF4CC;
+  font-weight: 700;
+  height: 60px;
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 15px;
+  margin-bottom: 20px;
+
+  p {
+    color: #664600;
+    font-size: medium;
+    margin: 0;
+    padding: 20px 20px;
+    display: flex;
+    align-items: center;
+
+    i {
+      color: #664600;
+      font-size: x-large;
+      font-weight: 500;
+    }
+  }
+}
+
 .deletedSection {
   p {
     margin: 40px 0;
