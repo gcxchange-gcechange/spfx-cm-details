@@ -26,6 +26,7 @@ define([], function() {
     "Apply": "Apply by email",
     "Edit": "Edit",
     "Expired": "This opportunity has expired. Applications are now closed.",
+    "ExpiringSoon": "Closing soon",
     "ApplicationsClosed": "Applications closed",
     "Delete": "Delete",
     "oppDeletedTitle": "The opportunity has been deleted",

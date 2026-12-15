@@ -43,6 +43,7 @@ export interface ISpfxCmDetailsState {
     ContactName: string;
     OptId: number;
     Expired: boolean;
+    ExpiringSoon: boolean;
     pageLoading: boolean;
     deleteLoading: boolean;
     deleted: boolean;
@@ -98,6 +99,7 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
             ContactName: "",
             OptId: 0,
             Expired: false,
+            ExpiringSoon: false,
             pageLoading: true,
             deleteLoading: false,
             deleted: false,
@@ -269,7 +271,13 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
                 }
             }
 
-            const expired = new Date() >= new Date(item.ApplicationDeadlineDate);
+            const now = new Date();
+            const deadline = new Date(item.ApplicationDeadlineDate);
+            const msUntilDeadline = deadline.getTime() - now.getTime();
+            const msTwoDays = 48 * 60 * 60 * 1000;
+
+            const expired = msUntilDeadline <= 0;
+            const expiringSoon = msUntilDeadline > 0 && msUntilDeadline <= msTwoDays;
 
             let jobTypeTermGuid;
             let programAreaTermGuid;
@@ -312,6 +320,7 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
                 ContactName: item.ContactName,
                 LanguageComprehension: item.LanguageComprehension,
                 Expired: expired,
+                ExpiringSoon: expiringSoon,
                 pageLoading: false,
                 skills: {
                     en: skillsEn.join(', '),
@@ -474,6 +483,14 @@ export default class SpfxCmDetails extends React.Component<ISpfxCmDetailsProps, 
                 ) : null}
 
                 <h1>{this.props.prefLang === "fr-fr" ? (this.state.TitleFr) : (this.state.TitleEn)}</h1>
+
+                {!this.state.Expired && this.state.ExpiringSoon ? (
+                    <div className={styles.expiringSoonBanner}>
+                        <p role="status" aria-live="polite">
+                            <Icon iconName='Clock' /> &nbsp; {this.strings.ExpiringSoon}
+                        </p>
+                    </div>
+                ) : null}
                 
                 <div className={styles.subDate}>
                     <time dateTime={this.state.Created}>

@@ -26,6 +26,7 @@ declare interface ISpfxCmDetailsWebPartStrings {
   Edit: string;
   Retention: string;
   Expired: string;
+  ExpiringSoon: string;
   ApplicationsClosed: string;
   Delete: string;
   oppDeletedTitle: string;

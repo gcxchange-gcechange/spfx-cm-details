@@ -27,6 +27,7 @@ define([], function () {
         "Apply": "Postuler par courriel",
         "Edit": "Modifier",
         "Expired": "Possibilité expirée. Les candidatures sont maintenant fermées.",
+        "ExpiringSoon": "Se termine bientôt",
         "ApplicationsClosed": "Candidatures fermées",
         "Delete": "Supprimer",
         "oppDeletedTitle": "L'opportunité a été supprimée",
